@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Branch</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            padding: 30px;
+        }
+
+        .container {
+            width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        button {
+            background: #dc3545;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            background: #c49a6c;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Delete Branch</h1>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ branch.name }}</strong>?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">Yes, Delete</button>
+
+        <a href="{% url 'branch_list' %}">Cancel</a>
+    </form>
+
+</div>
+</body>
+</html>

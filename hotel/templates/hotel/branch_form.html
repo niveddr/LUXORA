@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Luxora Hotels - Branch Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            padding: 30px;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #8b5e34;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #c49a6c;
+            color: white;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>
+        {% if branch %}
+            Update Branch
+        {% else %}
+            Add New Branch
+        {% endif %}
+    </h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Branch Name</label>
+        <input type="text" name="name"
+               value="{{ branch.name|default:'' }}" required>
+
+        <label>Location</label>
+        <input type="text" name="location"
+               value="{{ branch.location|default:'' }}" required>
+
+        <label>Number of Rooms</label>
+        <input type="number" name="rooms"
+               value="{{ branch.rooms|default:'' }}" min="0" required>
+
+        <button type="submit">
+            {% if branch %}
+                Update Branch
+            {% else %}
+                Add Branch
+            {% endif %}
+        </button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'branch_list' %}">Back to Branches</a>
+
+</div>
+</body>
+</html>

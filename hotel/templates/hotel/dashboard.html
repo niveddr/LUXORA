@@ -1,0 +1,318 @@
+html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxora Hotels</title>
+
+    <link rel="stylesheet" href="{% static 'hotel/style.css' %}">
+</head>
+
+<body>
+
+    <!-- HOME PAGE -->
+    <div id="homePage">
+
+        <!-- Navigation Bar -->
+        <nav>
+            <h2>LUXORA HOTELS</h2>
+
+            <div>
+                <a href="#" onclick="showHome()">Home</a>
+                <a href="#hotels">Hotels</a>
+                <a href="#facilities">Facilities</a>
+                <a href="#contact">Contact</a>
+
+                
+{% if user.is_authenticated %}
+
+    <div class="nav-profile">
+
+        <a href="{% url 'profile' %}" class="nav-profile-link">
+
+            {% if profile.profile_image %}
+                <img src="{{ profile.profile_image.url }}"
+                     alt="Profile Picture"
+                     class="nav-avatar">
+            {% else %}
+                <div class="nav-avatar-placeholder">
+                    {{ user.username|first|upper }}
+                </div>
+            {% endif %}
+
+            <span>Welcome, {{ user.username }}</span>
+
+        </a>
+
+        <a href="{% url 'profile' %}" class="profile-nav-button">
+            My Profile
+        </a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    </div>
+
+{% else %}
+    <a href="{% url 'login' %}">Login</a>
+{% endif %}
+
+            </div>
+        </nav>
+
+        <!-- Welcome Section -->
+        <section class="hero">
+            <h1>Welcome to Luxora Hotels</h1>
+
+            <p>
+                Experience comfort, luxury and unforgettable stays
+                across our hotels in different destinations.
+            </p>
+
+            <button onclick="goToHotels()">Explore Hotels</button>
+        </section>
+
+
+<!-- USER PROFILE SECTION -->
+
+<section class="dashboard-profile">
+
+    <h2>Your Luxora Profile</h2>
+
+    <div class="dashboard-profile-card">
+
+        {% if profile.profile_image %}
+
+            <img src="{{ profile.profile_image.url }}"
+                 alt="Your Profile Picture"
+                 class="large-profile-image">
+
+        {% else %}
+
+            <div class="large-profile-placeholder">
+                {{ user.username|first|upper }}
+            </div>
+
+        {% endif %}
+
+        <div class="profile-info">
+
+            <h3>{{ user.username }}</h3>
+
+            <p>Welcome to your Luxora account!</p>
+
+            <a href="{% url 'profile' %}">
+                Manage Your Profile
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- Three Hotel Cards -->
+        <section class="hotels" id="hotels">
+
+            <h2>Our Hotels</h2>
+
+            <div class="hotel-container">
+
+                <div class="hotel-card">
+                    <h3>Luxora Goa</h3>
+                    <p>Luxury stay near the beautiful beaches of Goa.</p>
+                    <button onclick="showHotel('goa')">View Hotel</button>
+                </div>
+
+                <div class="hotel-card">
+                    <h3>Luxora Kochi</h3>
+                    <p>Comfortable stay with a peaceful Kerala experience.</p>
+                    <button onclick="showHotel('kochi')">View Hotel</button>
+                </div>
+
+                <div class="hotel-card">
+                    <h3>Luxora Bengaluru</h3>
+                    <p>Modern hotel located in the heart of Bengaluru.</p>
+                    <button onclick="showHotel('bengaluru')">View Hotel</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact">
+            <p>© 2026 Luxora Hotels | All Rights Reserved</p>
+        </footer>
+
+    </div>
+
+    <!-- GOA PAGE -->
+    <div id="goaPage" class="hotel-page">
+
+        <button class="back-button" onclick="showHome()">← Back to Home</button>
+
+        <section class="hotel-details">
+            <h1>Luxora Goa</h1>
+            <h3>★★★★★</h3>
+
+            <p>
+                Luxora Goa is a luxury hotel located near
+                the beautiful beaches of Goa.
+            </p>
+
+            <h2>Available Rooms</h2>
+
+            <div class="room-container">
+
+                <div class="room-card">
+                    <h3>Standard Room</h3>
+                    <p>₹3,999 per night</p>
+                    <button>Book Now</button>
+                </div>
+
+                <div class="room-card">
+                    <h3>Deluxe Room</h3>
+                    <p>₹5,499 per night</p>
+                    <button>Book Now</button>
+                </div>
+
+                <div class="room-card">
+                    <h3>Suite</h3>
+                    <p>₹8,999 per night</p>
+                    <button>Book Now</button>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- KOCHI PAGE -->
+    <div id="kochiPage" class="hotel-page">
+
+        <button class="back-button" onclick="showHome()">← Back to Home</button>
+
+        <section class="hotel-details">
+            <h1>Luxora Kochi</h1>
+            <h3>★★★★</h3>
+
+            <p>
+                Luxora Kochi offers a comfortable stay
+                with a peaceful Kerala experience.
+            </p>
+
+            <h2>Available Rooms</h2>
+
+            <div class="room-container">
+
+                <div class="room-card">
+                    <h3>Standard Room</h3>
+                    <p>₹3,499 per night</p>
+                    <button>Book Now</button>
+                </div>
+
+                <div class="room-card">
+                    <h3>Deluxe Room</h3>
+                    <p>₹4,999 per night</p>
+                    <button>Book Now</button>
+                </div>
+
+                <div class="room-card">
+                    <h3>Suite</h3>
+                    <p>₹7,999 per night</p>
+                    <button>Book Now</button>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- BENGALURU PAGE -->
+    <div id="bengaluruPage" class="hotel-page">
+
+        <button class="back-button" onclick="showHome()">← Back to Home</button>
+
+        <section class="hotel-details">
+            <h1>Luxora Bengaluru</h1>
+            <h3>★★★★★</h3>
+
+            <p>
+                Luxora Bengaluru is a modern hotel
+                located in the heart of Bengaluru.
+            </p>
+
+            <h2>Available Rooms</h2>
+
+            <div class="room-container">
+
+                <div class="room-card">
+                    <h3>Standard Room</h3>
+                    <p>₹3,799 per night</p>
+                    <button>Book Now</button>
+                </div>
+
+                <div class="room-card">
+                    <h3>Deluxe Room</h3>
+                    <p>₹5,299 per night</p>
+                    <button>Book Now</button>
+                </div>
+
+                <div class="room-card">
+                    <h3>Suite</h3>
+                    <p>₹8,499 per night</p>
+                    <button>Book Now</button>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+
+        function showHotel(hotel) {
+
+            document.getElementById("homePage").style.display = "none";
+
+            document.getElementById("goaPage").style.display = "none";
+            document.getElementById("kochiPage").style.display = "none";
+            document.getElementById("bengaluruPage").style.display = "none";
+
+            if (hotel == "goa") {
+                document.getElementById("goaPage").style.display = "block";
+            }
+            else if (hotel == "kochi") {
+                document.getElementById("kochiPage").style.display = "block";
+            }
+            else if (hotel == "bengaluru") {
+                document.getElementById("bengaluruPage").style.display = "block";
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        function showHome() {
+
+            document.getElementById("homePage").style.display = "block";
+
+            document.getElementById("goaPage").style.display = "none";
+            document.getElementById("kochiPage").style.display = "none";
+            document.getElementById("bengaluruPage").style.display = "none";
+
+            window.scrollTo(0, 0);
+        }
+
+        function goToHotels() {
+            document.getElementById("hotels").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+    </script>
+
+</body>
+</html>

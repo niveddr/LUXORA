@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Luxora - Hotel Branches</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .branch {
+            padding: 15px;
+            margin: 12px 0;
+            background: #f0f0f0;
+            border-radius: 6px;
+        }
+
+        .pagination {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .pagination a,
+        .pagination span {
+            display: inline-block;
+            padding: 9px 14px;
+            margin: 3px;
+            text-decoration: none;
+            border-radius: 5px;
+            background: #333;
+            color: white;
+        }
+
+        .pagination .current {
+            background: #c49a6c;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Luxora Hotel Branches</h1>
+
+    {% for branch in page_obj %}
+        <div class="branch">
+            <h3>{{ branch.name }}</h3>
+            <p>Location: {{ branch.location }}</p>
+            <p>Available Rooms: {{ branch.rooms }}</p>
+        </div>
+    {% empty %}
+        <p>No hotel branches available.</p>
+    {% endfor %}
+
+    <div class="pagination">
+
+        {% if page_obj.has_previous %}
+            <a href="?page=1">First</a>
+            <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+
+        <span class="current">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+        {% endif %}
+
+    </div>
+
+    <a href="{% url 'home' %}" class="back">Back to Homepage</a>
+
+</div>
+
+</body>
+</html>
